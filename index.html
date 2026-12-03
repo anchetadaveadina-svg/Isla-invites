@@ -107,25 +107,21 @@ small{opacity:.8}
   <div class="card">
     <h2 style="font-size:1.1rem">Scan to open this invitation</h2>
     <div id="qr"></div><br>
-    <small>Guests can scan this QR code with their phone camera.</small><br>
-    <small id="qrnote" style="color:var(--red)"></small>
+    <small>Guests can scan this QR code with their phone camera.</small>
   </div>
   <p style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.3rem;text-transform:uppercase;color:var(--red);margin-top:30px">I’d love to see you on my special day!</p>
   <div class="script" style="color:var(--red)">love, Isla</div>
   <div class="deco">🎈 🎀 🎈</div>
 </section>
 
-<audio id="song" loop preload="none"></audio>
+<audio id="song" loop playsinline preload="auto"></audio>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 // ===== EDIT ME =====
-// 1) Ilagay dito ang FINAL LINK ng invitation mo (GitHub Pages / Netlify). Dito tuturo ang QR code.
 var INVITE_URL = "https://anchetadaveadina-svg.github.io/Isla-invites/";
-
-// 2) Optional: direct .mp3 link. Kung walang laman, gagamitin ang built-in lullaby.
+// Gusto mo ng sarili mong kanta? I-upload ang mp3 sa repo na may pangalang song.mp3, tapos ilagay: var SONG_URL = "song.mp3";
 var SONG_URL = "";
-// 3) Optional: number mo para mag-open ng SMS ang RSVP (hal. "09171234567")
 var RSVP_PHONE = "";
 var EVENT = new Date("2027-02-20T14:30:00+08:00");
 // ===================
@@ -144,11 +140,8 @@ function tick(){
 }
 tick();setInterval(tick,1000);
 
-// QR code: gagamitin ang INVITE_URL; kung walang laman, ang link ng page na nakabukas
+// QR code
 var qrLink=(INVITE_URL||location.href).split("#")[0];
-if(!INVITE_URL&&location.protocol==="file:"){
-  $("qrnote").textContent="⚠️ Ilagay muna ang final link sa INVITE_URL para gumana ang QR.";
-}
 try{new QRCode($("qr"),{text:qrLink,width:180,height:180,colorDark:"#a4262c",colorLight:"#ffffff"})}
 catch(e){$("qr").textContent="QR unavailable"}
 
@@ -169,28 +162,41 @@ $("send").onclick=function(){
   try{navigator.clipboard.writeText(t).then(done,function(){$("msg").textContent=t})}catch(e){$("msg").textContent=t}
 };
 
-// Music: built-in music-box lullaby OR your own song
-var audio=$("song"),mb=$("music"),playing=false,ctx=null,timer=null,idx=0;
+// ===== MUSIC (gumagamit ng audio player, tumutunog kahit naka-silent sa iPhone) =====
+var audio=$("song"),mb=$("music"),playing=false,wasPlaying=false;
 var MEL=[523,523,784,784,880,880,784,0,698,698,659,659,587,587,523,0,784,784,698,698,659,659,587,0,784,784,698,698,659,659,587,0];
-function note(f){
-  if(!f)return;var t=ctx.currentTime,o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain();
-  o.type="sine";o2.type="triangle";o.frequency.value=f;o2.frequency.value=f*2;
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+1.1);
-  o.connect(g);o2.connect(g);g.connect(ctx.destination);o.start(t);o2.start(t);o.stop(t+1.2);o2.stop(t+1.2);
+function makeWav(){
+  var sr=22050,step=0.52,tail=1.2,total=Math.floor(sr*(MEL.length*step+tail)),data=new Float32Array(total);
+  for(var i=0;i<MEL.length;i++){
+    var f=MEL[i];if(!f)continue;
+    var st=Math.floor(i*step*sr),len=Math.floor(tail*sr);
+    for(var j=0;j<len&&st+j<total;j++){
+      var t=j/sr,env=Math.min(1,t/0.01)*Math.exp(-3.5*t);
+      data[st+j]+=0.25*env*(Math.sin(2*Math.PI*f*t)+0.3*Math.sin(4*Math.PI*f*t));
+    }
+  }
+  var buf=new ArrayBuffer(44+total*2),v=new DataView(buf);
+  function ws(o,s){for(var k=0;k<s.length;k++)v.setUint8(o+k,s.charCodeAt(k))}
+  ws(0,"RIFF");v.setUint32(4,36+total*2,true);ws(8,"WAVE");ws(12,"fmt ");
+  v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);
+  ws(36,"data");v.setUint32(40,total*2,true);
+  for(var n=0;n<total;n++){var s=Math.max(-1,Math.min(1,data[n]));v.setInt16(44+n*2,s*32767,true)}
+  return URL.createObjectURL(new Blob([buf],{type:"audio/wav"}));
 }
-function seq(){note(MEL[idx%MEL.length]);idx++;timer=setTimeout(seq,idx%MEL.length===0?1400:520)}
+function ui(on){playing=on;mb.classList.toggle("on",on);mb.textContent=on?"🎵":"🔇"}
 function play(){
-  if(SONG_URL&&!audio.src)audio.src=SONG_URL;
-  if(audio.src){audio.play().catch(function(){});}
-  else{try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();clearTimeout(timer);seq()}catch(e){}}
-  playing=true;mb.classList.add("on");mb.textContent="🎵";
+  if(!audio.src){try{audio.src=SONG_URL||makeWav()}catch(e){}}
+  var p=audio.play();
+  if(p&&p.then){p.then(function(){ui(true)}).catch(function(){ui(false)})}else{ui(true)}
 }
-function pause(){audio.pause();clearTimeout(timer);playing=false;mb.classList.remove("on");mb.textContent="🔇"}
+function pause(){audio.pause();ui(false)}
 mb.onclick=function(){playing?pause():play()};
 $("open").onclick=function(){$("cover").classList.add("gone");mb.style.display="block";play()};
-document.addEventListener("visibilitychange",function(){if(document.hidden&&playing){pause();playing=true}else if(!document.hidden&&playing){play()}});
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){wasPlaying=playing;if(playing)audio.pause()}
+  else if(wasPlaying){play()}
+});
 </script>
-</body
-
->
-</html> 
+</body>
+</html>
