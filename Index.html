@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Isla’s Dedication & 1st Birthday</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Lobster&family=Oswald:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf8f4;--card:#fff;--pink:#f19a9a;--soft:#fbe3e3;--red:#a4262c;--text:#8f1f2a;--shadow:rgba(200,110,110,.25);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1a1d;--card:#3a2327;--pink:#f4a9a9;--soft:#4b2c31;--red:#ffb3b8;--text:#ffc9cc;--shadow:rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2a1a1d;--card:#3a2327;--pink:#f4a9a9;--soft:#4b2c31;--red:#ffb3b8;--text:#ffc9cc;--shadow:rgba(0,0,0,.4);color-scheme:dark}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Oswald','Arial Narrow',sans-serif;text-align:center;line-height:1.5;letter-spacing:.3px}
+h1,h2{font-family:'Fredoka','Trebuchet MS',sans-serif;color:var(--pink);margin:0 0 8px;text-transform:uppercase;letter-spacing:1.5px}
+.script{font-family:'Lobster','Brush Script MT',cursive;color:var(--pink);font-size:2.2rem;margin:10px 0}
+section{max-width:560px;margin:0 auto;padding:44px 22px;position:relative;animation:in .8s both}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.deco{font-size:1.6rem;letter-spacing:10px;opacity:.85}
+.card{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 8px 24px var(--shadow);margin-top:16px}
+#cover{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;transition:opacity .7s,visibility .7s}
+#cover.gone{opacity:0;visibility:hidden}
+.bear{font-size:5.5rem;animation:sway 3s ease-in-out infinite;transform-origin:top center}
+@keyframes sway{50%{transform:rotate(7deg)}0%,100%{transform:rotate(-7deg)}}
+button,.btn{font-family:'Fredoka',sans-serif;font-size:1rem;background:var(--pink);color:#fff;border:0;border-radius:999px;padding:12px 26px;cursor:pointer;box-shadow:0 4px 12px var(--shadow)}
+button.alt{background:var(--soft);color:var(--text)}
+.banner{display:inline-block;background:linear-gradient(135deg,#f9c6cc,#f6a9b1);color:var(--red);font-family:'Fredoka',sans-serif;font-weight:700;font-size:3rem;padding:6px 34px;border-radius:14px;margin:10px 0}
+.date{display:flex;justify-content:center;align-items:center;gap:16px;margin:18px 0;font-size:1.1rem;text-transform:uppercase}
+.date b{font-family:'Fredoka',sans-serif;font-size:3rem;color:var(--red);padding:0 16px;border-left:2px solid var(--red);border-right:2px solid var(--red);line-height:1}
+.cd{display:flex;gap:10px;justify-content:center;margin-top:10px}
+.cd div{background:var(--soft);border-radius:14px;padding:10px 0;width:74px}
+.cd b{display:block;font-family:'Fredoka',sans-serif;font-size:1.7rem;color:var(--red)}
+.names{columns:2;column-gap:14px;font-size:.95rem;text-transform:uppercase;text-align:center}
+.names span{display:block;break-inside:avoid;padding:2px 0}
+ol{display:inline-block;text-align:left;text-transform:uppercase;padding-left:22px;margin:6px 0}
+input,select{font:inherit;width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid var(--pink);background:var(--card);color:var(--text);margin:5px 0}
+.row{display:flex;gap:10px}
+#qr{display:inline-block;background:#fff;padding:12px;border-radius:16px;margin:12px 0}
+.yellow{color:#d4a72c;font-weight:500}
+#music{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;width:52px;height:52px;padding:0;font-size:1.4rem;display:none}
+#music.on{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+small{opacity:.8}
+</style>
+</head>
+<body>
+<div id="cover">
+  <div class="deco">☁️ ⭐ 🌈 ⭐ ☁️</div>
+  <div class="bear">🧸</div>
+  <div class="script">You’re invited to</div>
+  <div class="banner">Isla’s</div>
+  <div style="text-transform:uppercase">Dedication and 1<sup>st</sup> Birthday</div>
+  <button id="open" style="margin-top:18px">🎀 Open Invitation</button>
+  <small>Tap to open · music will play</small>
+</div>
+
+<button id="music" title="Music on/off" aria-label="Music on/off">🎵</button>
+
+<section>
+  <div class="deco">🎀 ☁️ 🎀</div>
+  <div class="script">You’re invited to</div>
+  <div class="bear" style="font-size:4rem">🧸</div>
+  <div class="banner">Isla’s</div>
+  <h2 style="color:var(--red);font-size:1.3rem">Dedication and 1<sup>st</sup> Birthday</h2>
+  <div class="date"><span>Saturday<br>2:30 PM</span><b>20</b><span>February<br>2027</span></div>
+  <div style="text-transform:uppercase;color:var(--red);font-size:1.15rem">Deca Clark, Brgy. Margot, Angeles City, Pampanga</div>
+  <small style="text-transform:uppercase">(Complete venue address to follow)</small>
+  <div class="cd" id="cd"></div>
+  <div style="margin-top:12px"><button class="alt" id="cal">📅 Add to calendar</button></div>
+</section>
+
+<section>
+  <h1>Godparents</h1>
+  <div style="text-transform:uppercase">To guide, to love and to walk beside.<br>Introducing our beloved godparents</div>
+  <div class="script">Ninong</div>
+  <div class="names" id="ninong"></div>
+  <div class="script" style="margin-top:34px">Ninang</div>
+  <div class="names" id="ninang"></div>
+</section>
+
+<section>
+  <h1>Dress Code</h1>
+  <div class="card" style="text-transform:uppercase">
+    You can wear any casual clothes or any comfortable attire with pastel colors. But for godparents, we suggest to wear <b>white</b> clothes.
+    <p>We kindly ask our guests to refrain from wearing <span class="yellow">yellow</span>.</p>
+  </div>
+  <div class="script">Gift Ideas</div>
+  <div class="card" style="text-transform:uppercase">
+    Your prayers and presence are highly appreciated but if you’re thinking of giving gifts, here’s what we suggest:
+    <p style="color:var(--red);line-height:1.9;margin-bottom:0">Kukumi Diaper Pants XXL<br>Organic Snacks<br>Lactum 1-3 Milk<br>Lactacyd Baby Bath<br>Ichi Unscented Wipes<br>Kleenfant Products<br>Clothes 1-3 Years Old<br>Monetary Gift for Isla’s Savings</p>
+  </div>
+</section>
+
+<section>
+  <h1>RSVP</h1>
+  <div style="text-transform:uppercase">We reserved adult/s and kid/s seats for you!<br>Please send your RSVP on or before <b>February 13, 2027</b>.</div>
+  <div class="card">
+    <input id="gname" placeholder="Your name / family name" autocomplete="name">
+    <div class="row"><input id="ad" type="number" min="0" value="1" aria-label="Adults"><input id="kd" type="number" min="0" value="0" aria-label="Kids"></div>
+    <small>Adults · Kids</small>
+    <select id="att"><option>Yes, we’ll be there! 🎉</option><option>Sorry, we can’t make it 💔</option></select>
+    <div style="margin-top:10px"><button id="send">Send RSVP</button></div>
+    <small id="msg"></small>
+  </div>
+  <div class="script">Health protocols</div>
+  <ol><li>No kissing to baby Isla</li><li>No smoking</li><li>Always sanitize your hands</li><li>Please wear a mask if you have colds and cough</li></ol>
+  <div class="card">
+    <h2 style="font-size:1.1rem">Scan to open this invitation</h2>
+    <div id="qr"></div><br>
+    <small>Guests can scan this QR code with their phone camera.</small><br>
+    <small id="qrnote" style="color:var(--red)"></small>
+  </div>
+  <p style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.3rem;text-transform:uppercase;color:var(--red);margin-top:30px">I’d love to see you on my special day!</p>
+  <div class="script" style="color:var(--red)">love, Isla</div>
+  <div class="deco">🎈 🎀 🎈</div>
+</section>
+
+<audio id="song" loop preload="none"></audio>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// ===== EDIT ME =====
+// 1) Ilagay dito ang FINAL LINK ng invitation mo (GitHub Pages / Netlify). Dito tuturo ang QR code.
+var INVITE_URL = "";          // hal: "https://username.github.io/isla-invite/"
+// 2) Optional: direct .mp3 link. Kung walang laman, gagamitin ang built-in lullaby.
+var SONG_URL = "";
+// 3) Optional: number mo para mag-open ng SMS ang RSVP (hal. "09171234567")
+var RSVP_PHONE = "";
+var EVENT = new Date("2027-02-20T14:30:00+08:00");
+// ===================
+var NINONG=["Shander Lee Cordeta","John Asuncion","Joaquin Montes","Siradz James Ahmad","Gil Patrick Marquez","Dave Adina","Elwin Ocaña","Lazter Reniedo","Bryan Ocaña","PJ Nunag"];
+var NINANG=["Ella May Ocaña","Mary Loise Amiel Montes","Elreen Ocaña","Marie Julian Irish Montes","Ellen Grace Dela Cruz","Emmarie Ocaña","Julie Ann Lita","Allysa Nocos","Ashley Ocaña","Judy Victoria Lita","Yunielene Denobo","Shiela Maregmen","Eloiza Jhoy Ocaña","Lina A. Adina","Jasel Bautista","Christine Merry Macararanga","Herrah Victoria Ivankovic","Jean Fatima Lita","Toni Hernaez","BDO Reniedo","Angelica Lim","Josephine Bragais","Ivy Dela Cruz","Lizet Bungay"];
+function $(i){return document.getElementById(i)}
+function fill(id,a){$(id).innerHTML=a.map(function(n){return "<span>"+n+"</span>"}).join("")}
+fill("ninong",NINONG);fill("ninang",NINANG);
+
+// Countdown
+function tick(){
+  var d=EVENT-new Date(),el=$("cd");
+  if(d<=0){el.innerHTML="<b style='font-size:1.4rem'>🎉 It’s Isla’s day!</b>";return}
+  var s=Math.floor(d/1000),v=[["Days",Math.floor(s/86400)],["Hrs",Math.floor(s%86400/3600)],["Min",Math.floor(s%3600/60)],["Sec",s%60]];
+  el.innerHTML=v.map(function(x){return "<div><b>"+x[1]+"</b>"+x[0]+"</div>"}).join("");
+}
+tick();setInterval(tick,1000);
+
+// QR code: gagamitin ang INVITE_URL; kung walang laman, ang link ng page na nakabukas
+var qrLink=(INVITE_URL||location.href).split("#")[0];
+if(!INVITE_URL&&location.protocol==="file:"){
+  $("qrnote").textContent="⚠️ Ilagay muna ang final link sa INVITE_URL para gumana ang QR.";
+}
+try{new QRCode($("qr"),{text:qrLink,width:180,height:180,colorDark:"#a4262c",colorLight:"#ffffff"})}
+catch(e){$("qr").textContent="QR unavailable"}
+
+// Calendar
+$("cal").onclick=function(){
+  var f=function(d){return d.toISOString().replace(/[-:]|\.\d{3}/g,"")};
+  var g="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Isla’s Dedication and 1st Birthday")+"&dates="+f(EVENT)+"/"+f(new Date(+EVENT+4*3600e3))+"&location="+encodeURIComponent("Deca Clark, Brgy. Margot, Angeles City, Pampanga");
+  window.open(g,"_blank");
+};
+
+// RSVP
+$("send").onclick=function(){
+  var n=$("gname").value.trim();
+  if(!n){$("msg").textContent="Please enter your name first 💕";return}
+  var t="RSVP for Isla’s Dedication & 1st Birthday (Feb 20, 2027)\nName: "+n+"\nAdults: "+$("ad").value+" | Kids: "+$("kd").value+"\n"+$("att").value;
+  if(RSVP_PHONE){location.href="sms:"+RSVP_PHONE+"?&body="+encodeURIComponent(t);return}
+  var done=function(){$("msg").textContent="Copied! Please paste and send it to the host 💌"};
+  try{navigator.clipboard.writeText(t).then(done,function(){$("msg").textContent=t})}catch(e){$("msg").textContent=t}
+};
+
+// Music: built-in music-box lullaby OR your own song
+var audio=$("song"),mb=$("music"),playing=false,ctx=null,timer=null,idx=0;
+var MEL=[523,523,784,784,880,880,784,0,698,698,659,659,587,587,523,0,784,784,698,698,659,659,587,0,784,784,698,698,659,659,587,0];
+function note(f){
+  if(!f)return;var t=ctx.currentTime,o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain();
+  o.type="sine";o2.type="triangle";o.frequency.value=f;o2.frequency.value=f*2;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+1.1);
+  o.connect(g);o2.connect(g);g.connect(ctx.destination);o.start(t);o2.start(t);o.stop(t+1.2);o2.stop(t+1.2);
+}
+function seq(){note(MEL[idx%MEL.length]);idx++;timer=setTimeout(seq,idx%MEL.length===0?1400:520)}
+function play(){
+  if(SONG_URL&&!audio.src)audio.src=SONG_URL;
+  if(audio.src){audio.play().catch(function(){});}
+  else{try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();clearTimeout(timer);seq()}catch(e){}}
+  playing=true;mb.classList.add("on");mb.textContent="🎵";
+}
+function pause(){audio.pause();clearTimeout(timer);playing=false;mb.classList.remove("on");mb.textContent="🔇"}
+mb.onclick=function(){playing?pause():play()};
+$("open").onclick=function(){$("cover").classList.add("gone");mb.style.display="block";play()};
+document.addEventListener("visibilitychange",function(){if(document.hidden&&playing){pause();playing=true}else if(!document.hidden&&playing){play()}});
+</script>
+</body
+
+>
+</html>
